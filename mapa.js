@@ -2,7 +2,7 @@
   const CENTER_ID = "Rumu Allpa";
 
   const SCENES = {
-    RumuAllpa:       { x: 1220, y: 910,  w: 360, h: 180 },
+    "Rumu Allpa":       { x: 1220, y: 910,  w: 360, h: 180 },
     problema:        { x: 620,  y: 460,  w: 320, h: 170 },
     solucion:        { x: 1820, y: 460,  w: 320, h: 170 },
     sistema:         { x: 1960, y: 915,  w: 360, h: 250 },
