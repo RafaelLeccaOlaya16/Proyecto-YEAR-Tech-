@@ -1,90 +1,58 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Qullasuyu — Mapa Mental</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Qullasuyu: cuida tu yuca</title>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@600;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="estilos.css" />
 </head>
 <body>
-  <div id="viewport">
-    <div id="canvas">
-      <!-- Líneas desde Qullasuyu hacia cada nodo (las dibuja mapa.js) -->
-      <svg id="connections" width="2800" height="2000" aria-hidden="true"></svg>
-
-      <!-- Nodo central -->
-      <section class="node node--center" data-scene="qullasuyu" data-w="360" data-h="180" style="left: 1220px; top: 910px;">
-        <div class="node-header"></div>
-        <div class="node-body"></div>
-        <div class="node-actions"></div>
-      </section>
-
-      <!-- Nodos alrededor (vacíos para Persona 3) -->
-      <section class="node" data-scene="problema" data-w="320" data-h="170" style="left: 620px; top: 460px;">
-        <div class="node-header"></div>
-        <div class="node-body"></div>
-        <div class="node-actions"></div>
-      </section>
-
-      <section class="node" data-scene="solucion" data-w="320" data-h="170" style="left: 1820px; top: 460px;">
-        <div class="node-header"></div>
-        <div class="node-body"></div>
-        <div class="node-actions"></div>
-      </section>
-
-      <section class="node" data-scene="sistema" data-w="320" data-h="170" style="left: 1960px; top: 915px;">
-        <div class="node-header"></div>
-        <div class="node-body"></div>
-        <div class="node-actions">
-          <button type="button" data-open-interactive="true">Abrir simulador</button>
-        </div>
-      </section>
-
-      <section class="node" data-scene="como-funciona" data-w="320" data-h="170" style="left: 1820px; top: 1380px;">
-        <div class="node-header"></div>
-        <div class="node-body"></div>
-        <div class="node-actions"></div>
-      </section>
-
-      <section class="node" data-scene="futuro" data-w="320" data-h="170" style="left: 620px; top: 1380px;">
-        <div class="node-header"></div>
-        <div class="node-body"></div>
-        <div class="node-actions"></div>
-      </section>
-
-      <section class="node" data-scene="equipo" data-w="320" data-h="170" style="left: 480px; top: 915px;">
-        <div class="node-header"></div>
-        <div class="node-body"></div>
-        <div class="node-actions"></div>
-      </section>
-    </div>
-  </div>
-
-  <!-- HUD generado o sincronizado con los 7 nodos -->
-  <nav id="hud" aria-label="Navegación del mapa">
-    <button type="button" class="secondary" data-go="qullasuyu">Qullasuyu</button>
-    <button type="button" class="secondary" data-go="problema">Problema</button>
-    <button type="button" class="secondary" data-go="solucion">Solución</button>
-    <button type="button" class="secondary" data-go="sistema">Sistema</button>
-    <button type="button" class="secondary" data-go="como-funciona">Cómo funciona</button>
-    <button type="button" class="secondary" data-go="futuro">Futuro</button>
-    <button type="button" class="secondary" data-go="equipo">Equipo</button>
-  </nav>
-
-  <!-- Contenedor para Persona 2 (simulador.js) -->
-  <main id="interactive-stage" aria-hidden="true">
-    <header class="stage-header">
+  <main id="app">
+    <!-- Hub inicial: presionas un nodo/tarjeta y se abre esa sección -->
+    <section id="hub" class="on" data-view="hub">
       <div>
-        <strong>Simulador Qullasuyu</strong>
-        <div class="stage-subtitle">Yuca en la Amazonía · Datos de referencia</div>
+        <h1>Qullasuyu</h1>
+        <h2>Cuida tu yuca, zona por zona</h2>
+        <p class="s">Toca un bloque para abrir su vista completa.</p>
+        <div class="g" id="hub-grid">
+          <button type="button" class="c hub-btn" data-open="0"><h3>01. Inicio</h3><p class="s">Portada y contexto</p></button>
+          <button type="button" class="c hub-btn" data-open="1"><h3>02. Problema</h3><p class="s">Agua, calor y acidez</p></button>
+          <button type="button" class="c hub-btn" data-open="2"><h3>03. Solución</h3><p class="s">Medir, comparar, avisar</p></button>
+          <button type="button" class="c hub-btn" data-open="3"><h3>04. Sistema</h3><p class="s">Simulador interactivo</p></button>
+          <button type="button" class="c hub-btn" data-open="4"><h3>05. Cómo funciona</h3><p class="s">Sensores y ESP32</p></button>
+          <button type="button" class="c hub-btn" data-open="5"><h3>06. Diferenciales</h3><p class="s">Sin internet y bajo costo</p></button>
+          <button type="button" class="c hub-btn" data-open="6"><h3>07. Necesidades</h3><p class="s">Equipo y costos</p></button>
+          <button type="button" class="c hub-btn" data-open="7"><h3>08. Pruebas</h3><p class="s">Calibración en campo</p></button>
+          <button type="button" class="c hub-btn" data-open="8"><h3>09. Futuro</h3><p class="s">LoRa, solar y alertas</p></button>
+          <button type="button" class="c hub-btn" data-open="9"><h3>10. Equipo</h3><p class="s">YEAR Tech · UNAC</p></button>
+        </div>
       </div>
-      <button type="button" class="secondary" id="exit-interactive">Volver al mapa</button>
-    </header>
-    <div id="simulator-root" class="stage-body"></div>
+    </section>
+
+    <!-- Vistas/diapositivas (slots vacíos listos para Persona 2 y 3) -->
+    <section data-view="inicio"><div data-slot="inicio"></div></section>
+    <section data-view="problema"><div data-slot="problema"></div></section>
+    <section data-view="solucion"><div data-slot="solucion"></div></section>
+    <section data-view="sistema"><div id="simulator-root" data-slot="sistema"></div></section>
+    <section data-view="como-funciona"><div id="esp32-root" data-slot="como-funciona"></div></section>
+    <section data-view="diferenciales"><div data-slot="diferenciales"></div></section>
+    <section data-view="necesidades"><div data-slot="necesidades"></div></section>
+    <section data-view="pruebas"><div data-slot="pruebas"></div></section>
+    <section data-view="futuro"><div data-slot="futuro"></div></section>
+    <section data-view="equipo"><div data-slot="equipo"></div></section>
   </main>
+
+  <nav aria-label="Navegación">
+    <button type="button" id="home">Menú de nodos</button>
+    <button type="button" id="prev">Anterior</button>
+    <span id="num">Menú</span>
+    <button type="button" id="next">Siguiente</button>
+    <button type="button" id="full">Pantalla completa</button>
+  </nav>
 
   <script defer src="animacion.js"></script>
   <script defer src="simulador.js"></script>
-  <script defer src="mapa.js"></script>
+  <script defer src="navegacion.js"></script>
 </body>
 </html>
