@@ -214,3 +214,49 @@ button.secondary:hover {
 }
 .stage-subtitle { font-size: 0.85rem; color: #cfa987; }
 .stage-body { flex: 1; }
+/* 1. Asegura que el nodo "como-funciona" no se salga de la ventana */
+.node[data-scene="como-funciona"].active,
+.node[data-scene="como-funciona"].expanded {
+  max-width: min(92vw, 960px);
+  max-height: calc(100vh - 120px); /* deja espacio arriba y para el HUD abajo */
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 16px 20px;
+}
+
+/* 2. Limita el tamaño de la ilustración SVG/imagen dentro de la tarjeta */
+.node[data-scene="como-funciona"] svg,
+.node[data-scene="como-funciona"] .node-img {
+  width: 100%;
+  height: auto;
+  max-height: calc(100vh - 280px); /* deja aire para título, texto y botones */
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
+}
+
+/* 3. Que los botones (Sol, Medir, Enviar...) no se tapen ni se corten */
+.node[data-scene="como-funciona"] .node-actions,
+.node[data-scene="como-funciona"] .controls,
+.node[data-scene="como-funciona"] .btns {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+/* 4. Si se abre en pantalla completa (#animation-stage), también deja libre el HUD */
+#animation-stage.open {
+  padding: 18px 24px 90px; /* 90px abajo para no chocar con #hud */
+  justify-content: center;
+  align-items: center;
+}
+#animation-stage svg {
+  width: 100%;
+  max-width: 900px;
+  max-height: calc(100vh - 240px);
+  height: auto;
+}
