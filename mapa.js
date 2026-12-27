@@ -1,202 +1,110 @@
+// Diseño de las diapositivas
+{
+  const css = document.createElement("style");
+  css.textContent = `
+@import url("https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&display=swap");
+#canvas .node{width:400px;height:225px;min-height:0;max-width:none;max-height:none;margin:0;padding:0;overflow:hidden;display:block;transform:none}
+#canvas .node .lamina{display:block;width:100%;height:100%;max-height:none;font:700 16px "Baloo 2",system-ui,sans-serif}
+#canvas .foto{position:absolute;left:22px;top:50px;width:356px;height:135px;object-fit:contain}
+#canvas .abrir{position:absolute;bottom:8px;left:140px;font-size:9px;padding:4px 10px}
+#canvas .node>.qs{display:none}
+#canvas .node.expanded>.qs{display:flex;flex-direction:column;position:absolute;inset:0;padding:4px;background:#153322}
+#canvas .node .qs svg{flex:1;min-height:0;width:100%;max-height:none}
+#canvas .qs p{margin:2px 0;min-height:0;font-size:8px}
+#canvas .qs nav{gap:3px;margin:0}
+#canvas .qs button{padding:2px 6px;font-size:7px;border-radius:4px}
+`;
+  document.head.appendChild(css);
+}
 (() => {
-  const CENTER_ID = "Rumu Allpa";
+const T=(x,y,s,z=24,c='#123524',a='middle')=>`<text x="${x}" y="${y}" font-size="${z}" fill="${c}" text-anchor="${a}">${s}</text>`;
+const C=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`;
+const P=(d,f='none',s='none',w=7)=>`<path d="${d}" fill="${f}" stroke="${s}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const hoja=(x,y,k=1,f='#3fae5a')=>`<g transform="translate(${x} ${y}) scale(${k})">${P('M0 60V0','none','#7a4b2b')+P('M0 8Q-60 5-65-35Q-15-35 0 8Q5-55 45-65Q55-15 0 8Q35-20 70-5Q45 30 0 8',f)}</g>`;
+const lam=(t,b,d)=>`<svg class="lamina" viewBox="0 0 640 360"><rect width="640" height="360" fill="${d?'#123524':'#f3f7ea'}"/>${t?T(36,58,t,38,'#123524','start'):''}${b}</svg>`;
+const S={
+'Rumu Allpa':lam('',P('M0 285Q180 220 340 280T640 260V360H0Z','#2f7a4c')+P('M0 320Q220 285 640 315V360H0Z','#8a5a33')+C(555,70,38,'#ffc83d')+hoja(500,235,1.3,'#9be53c')+T(48,135,'Rumu Allpa',76,'#9be53c','start')+T(50,185,'La tierra del futuro',32,'#f2c879','start')+T(50,225,'Monitoreo de yuca amazónica',24,'#fff','start'),true),
+problema:lam('El problema',C(170,200,105,'#f8e3d8')+P('M110 290H230','none','#8a5a33',14)+P('M170 285Q175 180 205 165Q235 160 235 205','none','#7a4b2b')+P('M235 200Q265 225 240 265Q215 235 235 200M176 225Q130 215 125 260Q165 265 176 225','#c99a3b')+['Se pierden cultivos','No hay datos','Poco acceso a ayuda'].map((t,i)=>`<rect x="320" y="${105+i*73}" width="285" height="58" rx="12" fill="#fff"/>`+C(345,134+i*73,9,'#d9663f')+T(368,142+i*73,t,23,'#123524','start')).join('')),
+solucion:lam('La solución',T(36,95,'Cinco medidas en un equipo de bajo costo',22,'#123524','start')+[['°C','Aire','temperatura','#e8772e'],['%','Aire','humedad','#2f8fe0'],['°C','Suelo','temperatura','#c0492f'],['%','Suelo','humedad','#1f7f9c'],['pH','Suelo','acidez','#6a4c9c']].map(([u,a,b,c],i)=>C(80+i*120,200,52,c)+T(80+i*120,210,u,28,'#fff')+T(80+i*120,285,a,23)+T(80+i*120,312,b,19)).join('')),
+sistema:lam('El sistema',''),
+'como-funciona':lam('Cómo funciona',C(80,135,30,'#ffc83d')+hoja(130,240)+P('M225 290V150M200 150H250','none','#27598a',12)+P('M270 150Q340 100 410 150M290 180Q340 145 390 180','none','#e8772e')+P('M425 200L505 140L585 200Z','#a8482f')+'<rect x="445" y="200" width="120" height="100" fill="#8a5a33"/>'+C(505,240,16,'#ff4b3e')+P('M0 300H640','none','#45b36b',10)+T(320,340,'Toca para ver la animación',22)),
+futuro:lam('A futuro',P('M110 190H530','none','#45b36b',10)+[[110,'','Probar en una','chacra real'],[320,'','Más áreas','con radio LoRa'],[530,'','Alertas de','luz y sonido']].map(([x,_,a,b])=>C(x,190,55,'#123524')+T(x,290,a,22)+T(x,318,b,22)).join('')+hoja(110,195,.55,'#9be53c')+P('M320 215V180M298 175Q320 150 342 175M285 160Q320 120 355 160','none','#9be53c')+P('M505 208H555Q540 195 540 175Q530 155 520 175Q520 195 505 208M522 220H538','none','#ffc83d')),
+equipo:lam('Equipo YEAR Tech',[['RL','Rafael','Lecca','Líder, Ing. Sistemas','#2f7a4c'],['YM','Yamile','Merma','Ing. Química','#d9663f'],['AL','Andrés','López','Ing. Sistemas','#27598a'],['EL','Elizabeth','Larrea','Ing. Sistemas','#8a5a33']].map(([i,n,a,r,c],k)=>{const x=95+k*150;return C(x,170,52,c)+T(x,182,i,34,'#fff')+T(x,262,n,22)+T(x,290,a,22)+T(x,322,r,15,'#8a5a33')}).join(''))
+};
+document.querySelectorAll('.node').forEach(n=>{
+  const k=n.dataset.scene; n.innerHTML=S[k];
+  if(k==='sistema') n.innerHTML+='<img class="foto" src="./rumu%20alpa%20.jpeg" alt="Simulador"><button type="button" class="abrir" data-open-interactive="true">Abrir simulador</button>';
+});
+})();
 
-  const SCENES = {
-    "Rumu Allpa":       { x: 1220, y: 910,  w: 360, h: 180 },
-    problema:        { x: 620,  y: 460,  w: 320, h: 170 },
-    solucion:        { x: 1820, y: 460,  w: 320, h: 170 },
-    sistema:         { x: 1960, y: 915,  w: 360, h: 250 },
-    "como-funciona": { x: 1820, y: 1380, w: 360, h: 250 },
-    futuro:          { x: 620,  y: 1380, w: 320, h: 170 },
-    equipo:          { x: 480,  y: 915,  w: 320, h: 170 }
-  };
+// Mapa y navegación
+(() => {
+  const CENTER = "Rumu Allpa";
+  const POS = { "Rumu Allpa":[1200,888], problema:[580,460], solucion:[1820,460], sistema:[1960,888], "como-funciona":[1820,1340], futuro:[580,1340], equipo:[440,888] };
+  const $ = id => document.getElementById(id);
+  const viewport = $("viewport"), canvas = $("canvas"), svg = $("connections"), stage = $("interactive-stage"), simRoot = $("simulator-root");
+  const nodo = id => document.querySelector(`.node[data-scene="${id}"]`);
+  let current = null, isOverview = true, pan = { x: 0, y: 0 }, scale = 1, drag = null;
 
-  class SceneKernel {
-    constructor({ viewport, canvas, svg, scenes, onInteractiveChange }) {
-      this.viewport = viewport;
-      this.canvas = canvas;
-      this.svg = svg;
-      this.scenes = scenes;
-      this.onInteractiveChange = onInteractiveChange;
-      this.current = null;
-      this.scale = 1;
-      this.pan = { x: 0, y: 0 };
-      this.interactiveOpen = false;
-    }
-
-    drawEdges() {
-      const center = this.scenes[CENTER_ID];
-      const cx = center.x + center.w / 2;
-      const cy = center.y + center.h / 2;
-
-      this.svg.innerHTML = "";
-      Object.entries(this.scenes).forEach(([id, s]) => {
-        if (id === CENTER_ID) return;
-        const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
-        line.setAttribute("x1", cx);
-        line.setAttribute("y1", cy);
-        line.setAttribute("x2", s.x + s.w / 2);
-        line.setAttribute("y2", s.y + s.h / 2);
-        line.classList.add("edge-line");
-        line.dataset.target = id;
-        this.svg.appendChild(line);
-      });
-    }
-
-computeFocusScale(scene) {
-      const vw = this.viewport.clientWidth;
-      const vh = this.viewport.clientHeight;
-      // Descuenta ~110px de la barra HUD para que nada quede tapado
-      const fitScale = Math.min((vw * 0.78) / scene.w, ((vh - 110) * 0.85) / scene.h);
-      return Math.max(1.0, Math.min(1.25, fitScale));
-    }
-
-    focusScene(id, scale = null) {
-      const scene = this.scenes[id];
-      if (!scene) return;
-
-      const prevApp = window.Rumu_AllpaApp;
-      if (this.current && prevApp?.onSceneExit) {
-        prevApp.onSceneExit(this.current);
-      }
-
-      this.current = id;
-      this.scale = scale ?? this.computeFocusScale(scene);
-
-      const vw = this.viewport.clientWidth;
-      const vh = this.viewport.clientHeight;
-      this.pan.x = vw / 2 - (scene.x + scene.w / 2) * this.scale;
-      this.pan.y = vh / 2 - (scene.y + scene.h / 2) * this.scale;
-
-      this.applyTransform();
-      this.highlightNode(id);
-
-      if (prevApp?.onSceneEnter) {
-        prevApp.onSceneEnter(id, document.querySelector(`.node[data-scene="${id}"]`));
-      }
-    }
-
-    setInteractive(open) {
-      this.interactiveOpen = open;
-      this.onInteractiveChange(open);
-    }
-
-    applyTransform() {
-      this.canvas.style.transform =
-        `translate(${this.pan.x}px, ${this.pan.y}px) scale(${this.scale})`;
-    }
-
-    highlightNode(id) {
-      const isCenter = id === CENTER_ID;
-      this.viewport.classList.toggle("has-focus", !isCenter);
-
-      document.querySelectorAll(".node").forEach((el) => {
-        const active = el.dataset.scene === id;
-        el.classList.toggle("active", active);
-        el.classList.toggle("expanded", active && !isCenter);
-      });
-      this.svg.querySelectorAll(".edge-line").forEach((line) => {
-        line.classList.toggle("active", line.dataset.target === id);
-      });
-    }
+  for (const [id, [x, y]] of Object.entries(POS)) {
+    Object.assign(nodo(id).style, { left: x + "px", top: y + "px" });
+    if (id !== CENTER) svg.insertAdjacentHTML("beforeend",
+      `<line class="edge-line" data-target="${id}" x1="1400" y1="1000" x2="${x + 200}" y2="${y + 112}"/>`);
   }
+  const apply = () => canvas.style.transform = `translate(${pan.x}px, ${pan.y}px) scale(${scale})`;
 
-  const viewport = document.getElementById("viewport");
-  const canvas = document.getElementById("canvas");
-  const svg = document.getElementById("connections");
-  const stage = document.getElementById("interactive-stage");
-  const simRoot = document.getElementById("simulator-root");
+  function focusScene(id, overview = false) {
+    const app = window.Rumu_AllpaApp, [x, y] = POS[id];
+    const vw = viewport.clientWidth, vh = viewport.clientHeight;
+    if (current) app?.onSceneExit?.(current);
+    current = id; isOverview = overview;
+    scale = overview ? Math.min(vw / 2000, (vh - 110) / 1150) : Math.min(vw * 0.9 / 400, (vh - 130) / 225);
+    pan = { x: vw / 2 - (x + 200) * scale, y: (vh - 70) / 2 - (y + 112) * scale };
+    apply();
+    viewport.classList.toggle("has-focus", !overview);
+    document.querySelectorAll(".node").forEach(n => {
+      const on = !overview && n.dataset.scene === id;
+      n.classList.toggle("active", on);
+      n.classList.toggle("expanded", on);
+    });
+    svg.querySelectorAll(".edge-line").forEach(l => l.classList.toggle("active", !overview && l.dataset.target === id));
+    if (!overview) app?.onSceneEnter?.(id, nodo(id));
+  }
+  const overview = () => focusScene(CENTER, true);
 
-  const kernel = new SceneKernel({
-    viewport,
-    canvas,
-    svg,
-    scenes: SCENES,
-    onInteractiveChange(open) {
-      stage.classList.toggle("open", open);
-      stage.setAttribute("aria-hidden", String(!open));
-      if (open && window.Rumu_AllpaApp?.mountSimulator) {
-        window.Rumu_AllpaApp.mountSimulator(simRoot);
-      } else if (!open && window.Rumu_AllpaApp?.unmountSimulator) {
-        window.Rumu_AllpaApp.unmountSimulator(simRoot);
-      }
-    }
-  });
+  function simulador(open) {
+    stage.classList.toggle("open", open);
+    stage.setAttribute("aria-hidden", String(!open));
+    window.Rumu_AllpaApp?.[open ? "mountSimulator" : "unmountSimulator"]?.(simRoot);
+  }
+  window.Rumu_AllpaMap = { focusScene, openSimulator: () => simulador(true), closeSimulator: () => simulador(false), getNodeSlot: nodo };
 
-  kernel.drawEdges();
-
-  window.Rumu_AllpaMap = {
-    focusScene: (id, scale) => kernel.focusScene(id, scale),
-    openSimulator: () => kernel.setInteractive(true),
-    closeSimulator: () => kernel.setInteractive(false),
-    getNodeSlot: (id) => document.querySelector(`.node[data-scene="${id}"]`)
-  };
-
-  document.addEventListener("click", (e) => {
-    const openBtn = e.target.closest("[data-open-interactive]");
-    if (openBtn) {
-      e.stopPropagation();
-      kernel.setInteractive(true);
-      return;
-    }
-
+  document.addEventListener("click", e => {
+    if (e.target.closest("[data-open-interactive]")) return simulador(true);
     const go = e.target.closest("[data-go]");
-    if (go) {
-      const targetId = go.dataset.go;
-      kernel.focusScene(targetId, targetId === CENTER_ID ? 0.95 : null);
-      return;
-    }
-
-    const node = e.target.closest(".node");
-    if (node) {
-      const targetId = node.dataset.scene;
-      if (targetId === kernel.current && targetId !== CENTER_ID) {
-        kernel.focusScene(CENTER_ID, 0.95);
-      } else {
-        kernel.focusScene(targetId, targetId === CENTER_ID ? 0.95 : null);
-      }
-    }
+    if (go) return go.dataset.go === CENTER ? overview() : focusScene(go.dataset.go);
+    const n = e.target.closest(".node");
+    if (!n) return;
+    n.dataset.scene === current && !isOverview ? overview() : focusScene(n.dataset.scene);
   });
-
-  document.getElementById("exit-interactive").addEventListener("click", () => {
-    kernel.setInteractive(false);
+  $("exit-interactive").addEventListener("click", () => simulador(false));
+  document.addEventListener("keydown", e => {
+    if (e.key !== "Escape") return;
+    stage.classList.contains("open") ? simulador(false) : overview();
   });
-
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") {
-      if (kernel.interactiveOpen) {
-        kernel.setInteractive(false);
-      } else {
-        kernel.focusScene(CENTER_ID, 0.95);
-      }
-    }
-  });
-
-  let dragStart = null;
-  viewport.addEventListener("pointerdown", (e) => {
+  viewport.addEventListener("pointerdown", e => {
     if (e.target.closest(".node, button")) return;
-    dragStart = { x: e.clientX - kernel.pan.x, y: e.clientY - kernel.pan.y };
-    viewport.classList.add("dragging");
+    drag = { x: e.clientX - pan.x, y: e.clientY - pan.y };
     canvas.classList.add("is-dragging");
   });
-
-  window.addEventListener("pointermove", (e) => {
-    if (!dragStart) return;
-    kernel.pan.x = e.clientX - dragStart.x;
-    kernel.pan.y = e.clientY - dragStart.y;
-    kernel.applyTransform();
+  window.addEventListener("pointermove", e => {
+    if (!drag) return;
+    pan = { x: e.clientX - drag.x, y: e.clientY - drag.y };
+    apply();
   });
+  window.addEventListener("pointerup", () => { drag = null; canvas.classList.remove("is-dragging"); });
+  window.addEventListener("resize", () => focusScene(current, isOverview));
 
-  window.addEventListener("pointerup", () => {
-    if (!dragStart) return;
-    dragStart = null;
-    viewport.classList.remove("dragging");
-    canvas.classList.remove("is-dragging");
-  });
-
-  if (window.Rumu_AllpaApp?.initNodes) {
-    window.Rumu_AllpaApp.initNodes(document.querySelectorAll(".node"));
-  }
-
-  kernel.focusScene(CENTER_ID, 0.95);
-})(); 
+  window.Rumu_AllpaApp?.initNodes?.(document.querySelectorAll(".node"));
+  overview();
+})();
