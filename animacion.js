@@ -1,6 +1,7 @@
 window.QullasuyuApp = Object.assign(window.QullasuyuApp || {}, {
-  mountSimulator(rootEl) {
-    rootEl.innerHTML = "<p>Aquí va el simulador con REGIONES_YUCA (Persona 2).</p>";
+  initNodes(nodes) {
+    /* Persona 3 rellena .node-header y .node-body */
   },
-  unmountSimulator() {}
+  onSceneEnter(sceneId, nodeEl) {},
+  onSceneExit(sceneId) {}
 });
