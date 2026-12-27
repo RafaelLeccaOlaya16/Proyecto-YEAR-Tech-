@@ -260,3 +260,29 @@ button.secondary:hover {
   max-height: calc(100vh - 240px);
   height: auto;
 }
+#canvas {
+  background-color: #0d2116;
+  background-image: radial-gradient(rgba(216, 234, 217, 0.14) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.node {
+  background: #13291d;
+  border: 1px solid #7c4d2b;
+  border-radius: 14px;
+  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.35);
+}
+
+.node.active {
+  border-color: #c68b59;
+}
+
+.node[data-scene="sistema"] .node-img {
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+  object-position: left top;
+  border: 1px solid #7c4d2b;
+  border-radius: 10px;
+  background: #0d2116;
+}
