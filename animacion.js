@@ -1,4 +1,4 @@
-/* Qullasuyu: animación "Cómo funciona" (historia en 6 pasos). */
+/* RUMU ALLPA: animación "Cómo funciona" (historia en 6 pasos). */
 (function () {
   const PASOS = [
     ["Sol", "El sol carga la batería del equipo en el campo."],
@@ -8,7 +8,7 @@
     ["Regar", "El agricultor riega y el foco cambia a verde."],
     ["pH", "Cada 2 a 4 semanas se mide el pH con una muestra."]
   ];
-  const LCD = [["QULLASUYU", "Listo"], ["QULLASUYU", "Esperando..."], ["RECIBIENDO", "Area 2 ..."],
+  const LCD = [["RUMU ALLPA", "Listo"], ["RUMU ALLPA", "Esperando..."], ["RECIBIENDO", "Area 2 ..."],
     ["AREA 2: REGAR", "Humedad 25%"], ["AREA 2: BIEN", "Humedad 62%"], ["AREA 2: pH 5.2", "Sirve p/ yuca"]];
   let reloj, caja;
 
@@ -46,7 +46,7 @@
   const planta = x => `<path d="M${x} 262v-55" stroke="#7a4b2b" stroke-width="5"/>
     <path class="hoja" d="M${x} 212l-30-10 27 1-18-27 22 24 1-32 6 31 18-24-11 29 25-2z" fill="#3fae5a"/>`;
 
-  const SVG = `<svg viewBox="0 0 640 360" role="img" aria-label="Cómo funciona Qullasuyu">
+  const SVG = `<svg viewBox="0 0 640 360" role="img" aria-label="Cómo funciona Rumu Allpa">
     <rect width="640" height="360" fill="#cdebf2"/>
     <path d="M0 215q60-70 120-20t130-15 140 10 120-30 130 20v90H0z" fill="#2f7a4c"/>
     <rect class="suelo" y="260" width="640" height="100"/><rect y="258" width="640" height="7" fill="#45b36b"/>
@@ -68,7 +68,7 @@
       <circle class="dato" cx="195" cy="180" r="8"/><circle class="dato d2" cx="195" cy="180" r="8"/><circle class="dato d3" cx="195" cy="180" r="8"/></g>
     <path d="M420 135l100-65 100 65z" fill="#a8482f"/><rect x="435" y="135" width="170" height="127" fill="#fff3dd"/>
     <rect x="452" y="150" width="136" height="56" rx="6" fill="#10301f" stroke="#3b3028" stroke-width="4"/>
-    <g fill="#b9ff7a" style="font-family:monospace"><text class="l1" x="462" y="173">QULLASUYU</text><text class="l2" x="462" y="192">Listo</text></g>
+    <g fill="#b9ff7a" style="font-family:monospace"><text class="l1" x="462" y="173">RUMU ALLPA</text><text class="l2" x="462" y="192">Listo</text></g>
     <circle class="luz" cx="520" cy="232" r="12"/>
     <g class="e e4" fill="#2f8fe0"><path d="M62 214l42-20 14 16-30 18z" fill="#875532"/>
       <circle class="gota" cx="106" cy="222" r="4"/><circle class="gota d2" cx="118" cy="228" r="4"/><circle class="gota d3" cx="96" cy="232" r="4"/>
@@ -91,7 +91,7 @@
     caja.querySelector("[data-play]").textContent = si ? "Pausa" : "Seguir";
   }
 
-  window.QullasuyuApp = Object.assign(window.QullasuyuApp || {}, {
+  window.RUMU_ALLPA_App = Object.assign(window.RUMU_ALLPA_App || {}, {
     initNodes(nodes) {
       const nodo = Array.from(nodes).find(n => n.dataset.scene === "como-funciona");
       if (!nodo) return;
