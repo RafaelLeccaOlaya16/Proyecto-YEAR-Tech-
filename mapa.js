@@ -43,11 +43,12 @@
       });
     }
 
-    computeFocusScale(scene) {
+computeFocusScale(scene) {
       const vw = this.viewport.clientWidth;
       const vh = this.viewport.clientHeight;
-      const fitScale = Math.min((vw * 0.76) / scene.w, (vh * 0.72) / scene.h);
-      return Math.max(1.15, Math.min(2.2, fitScale));
+      // Descuenta ~110px de la barra HUD para que nada quede tapado
+      const fitScale = Math.min((vw * 0.78) / scene.w, ((vh - 110) * 0.85) / scene.h);
+      return Math.max(1.0, Math.min(1.25, fitScale));
     }
 
     focusScene(id, scale = null) {
