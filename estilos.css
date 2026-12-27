@@ -4,8 +4,8 @@ body {
   margin: 0;
   overflow: hidden;
   font-family: system-ui, sans-serif;
-  background: #0f1218;
-  color: #eef2f7;
+  background: #0d2116;          /* verde selva profundo */
+  color: #eef5ec;
 }
 
 #viewport {
@@ -23,7 +23,7 @@ body {
   height: 2000px;
   transform-origin: 0 0;
   transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-  background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(116, 184, 128, 0.2) 1px, transparent 1px);
   background-size: 32px 32px;
 }
 #canvas.is-dragging { transition: none; }
@@ -35,13 +35,13 @@ body {
   z-index: 0;
 }
 .edge-line {
-  stroke: #475569;
+  stroke: #7c4d2b;            /* marrón corteza */
   stroke-width: 2.5;
   fill: none;
   stroke-dasharray: 6 6;
 }
 .edge-line.active {
-  stroke: #60a5fa;
+  stroke: #45b36b;            /* verde selva brillante */
   stroke-dasharray: none;
 }
 
@@ -52,48 +52,108 @@ body {
   min-height: 170px;
   padding: 22px;
   border-radius: 14px;
-  background: #191f2b;
-  border: 1px solid #2d3748;
-  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.35);
+  background: #153322;          /* verde selva */
+  border: 1px solid #6b4226;    /* marrón tierra */
+  box-shadow: 0 14px 35px rgba(6, 15, 10, 0.5);
   cursor: pointer;
+}
+.node[data-scene="sistema"],
+.node[data-scene="como-funciona"] {
+  width: 360px;
+  min-height: 250px;
 }
 .node--center {
   width: 360px;
   min-height: 180px;
-  border-color: #93c5fd;
+  background: #1b3d28;
+  border: 2px solid #b57948;    /* marrón cálido */
 }
 .node.active {
-  border-color: #60a5fa;
-  box-shadow: 0 0 0 1px #60a5fa, 0 18px 40px rgba(0, 0, 0, 0.45);
+  border-color: #57c97e;
+  box-shadow: 0 0 0 1px #57c97e, 0 18px 40px rgba(6, 15, 10, 0.6);
 }
 
+.node-header h3 {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+  color: #e6f4e8;
+}
 .node-header:empty::before {
   content: "Slot título (Persona 3)";
-  color: #64748b;
+  color: #cfa987;
   font-size: 0.9rem;
 }
 .node-body:empty::before {
   content: "Contenido pendiente";
   display: block;
   margin-top: 8px;
-  color: #475569;
+  color: #96b89e;
   font-size: 0.85rem;
 }
 .node-actions { margin-top: 14px; }
 
+.node-img {
+  display: block;
+  width: 100%;
+  max-height: 150px;
+  object-fit: contain;
+  border-radius: 10px;
+  background: #eef3e8;
+}
+
+.sim-preview {
+  border: 1px solid #6b4226;
+  border-radius: 10px;
+  padding: 10px;
+  background: #0f2418;
+}
+.sim-preview__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  margin-bottom: 8px;
+}
+.sim-pill { color: #d8ead9; }
+.sim-badge--ok { color: #57c97e; font-weight: 700; }
+.sim-preview__bars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  text-align: center;
+}
+.sim-preview__bars div {
+  border: 1px solid #4c3320;
+  border-radius: 8px;
+  padding: 6px 4px;
+  background: #173423;
+}
+.sim-preview__bars small {
+  display: block;
+  color: #b7d1bc;
+  font-size: 0.72rem;
+}
+.sim-preview__bars b { font-size: 0.95rem; }
+
 button {
   padding: 9px 14px;
   border-radius: 8px;
-  border: 1px solid #3b82f6;
-  background: #2563eb;
-  color: #fff;
+  border: 1px solid #2e8552;
+  background: #1f6b3f;
+  color: #f2f9f3;
   font-weight: 600;
   cursor: pointer;
 }
+button:hover { background: #28824e; }
 button.secondary {
-  background: transparent;
-  border-color: #475569;
-  color: #e2e8f0;
+  background: #2b1c12;
+  border-color: #875532;
+  color: #edd8c2;
+}
+button.secondary:hover {
+  border-color: #b57948;
+  background: #3b2719;
 }
 
 #hud {
@@ -107,15 +167,15 @@ button.secondary {
   gap: 8px;
   padding: 10px;
   border-radius: 12px;
-  background: rgba(15, 18, 24, 0.88);
-  border: 1px solid #2d3748;
+  background: rgba(24, 18, 13, 0.92);
+  border: 1px solid #6b4226;
   z-index: 20;
 }
 
 #interactive-stage {
   position: fixed;
   inset: 0;
-  background: #111622;
+  background: #0e2217;
   z-index: 40;
   display: none;
   flex-direction: column;
@@ -128,9 +188,9 @@ button.secondary {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-bottom: 1px solid #273244;
+  border-bottom: 1px solid #6b4226;
   padding-bottom: 16px;
   margin-bottom: 24px;
 }
-.stage-subtitle { font-size: 0.85rem; color: #94a3b8; }
+.stage-subtitle { font-size: 0.85rem; color: #cfa987; }
 .stage-body { flex: 1; }
