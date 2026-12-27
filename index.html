@@ -1,58 +1,289 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Qullasuyu: cuida tu yuca</title>
-  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@600;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="estilos.css" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Canvas + Módulo Interactivo</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      overflow: hidden;
+      font-family: system-ui, sans-serif;
+      background: #0f1218;
+      color: #eef2f7;
+    }
+
+    /* Lienzo espacial */
+    #viewport {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      cursor: grab;
+    }
+    #viewport.dragging { cursor: grabbing; }
+
+    #canvas {
+      position: absolute;
+      width: 2400px;
+      height: 1600px;
+      transform-origin: 0 0;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      background-image: radial-gradient(rgba(255,255,255,0.12) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+
+    .node {
+      position: absolute;
+      width: 320px;
+      padding: 24px;
+      border-radius: 14px;
+      background: #191f2b;
+      border: 1px solid #2d3748;
+      box-shadow: 0 14px 35px rgba(0,0,0,0.35);
+      cursor: pointer;
+    }
+    .node.active { border-color: #60a5fa; }
+    .node h2 { margin: 0 0 8px; font-size: 1.2rem; }
+    .node p { margin: 0 0 16px; color: #b8c4d4; font-size: 0.95rem; }
+
+    button {
+      padding: 9px 14px;
+      border-radius: 8px;
+      border: 1px solid #3b82f6;
+      background: #2563eb;
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.secondary {
+      background: transparent;
+      border-color: #475569;
+      color: #e2e8f0;
+    }
+
+    /* HUD de navegación */
+    #hud {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 8px;
+      padding: 10px;
+      border-radius: 12px;
+      background: rgba(15, 18, 24, 0.85);
+      border: 1px solid #2d3748;
+      z-index: 20;
+    }
+
+    /* Capa interactiva expandible */
+    #interactive-stage {
+      position: fixed;
+      inset: 0;
+      background: #111622;
+      z-index: 40;
+      display: none;
+      flex-direction: column;
+      padding: 28px;
+    }
+    #interactive-stage.open { display: flex; }
+
+    .stage-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #273244;
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+    }
+    .stage-body {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      max-width: 960px;
+    }
+    .card {
+      padding: 20px;
+      border-radius: 12px;
+      background: #182030;
+      border: 1px solid #2b384e;
+    }
+  </style>
 </head>
 <body>
-  <main id="app">
-    <!-- Hub inicial: presionas un nodo/tarjeta y se abre esa sección -->
-    <section id="hub" class="on" data-view="hub">
-      <div>
-        <h1>Qullasuyu</h1>
-        <h2>Cuida tu yuca, zona por zona</h2>
-        <p class="s">Toca un bloque para abrir su vista completa.</p>
-        <div class="g" id="hub-grid">
-          <button type="button" class="c hub-btn" data-open="0"><h3>01. Inicio</h3><p class="s">Portada y contexto</p></button>
-          <button type="button" class="c hub-btn" data-open="1"><h3>02. Problema</h3><p class="s">Agua, calor y acidez</p></button>
-          <button type="button" class="c hub-btn" data-open="2"><h3>03. Solución</h3><p class="s">Medir, comparar, avisar</p></button>
-          <button type="button" class="c hub-btn" data-open="3"><h3>04. Sistema</h3><p class="s">Simulador interactivo</p></button>
-          <button type="button" class="c hub-btn" data-open="4"><h3>05. Cómo funciona</h3><p class="s">Sensores y ESP32</p></button>
-          <button type="button" class="c hub-btn" data-open="5"><h3>06. Diferenciales</h3><p class="s">Sin internet y bajo costo</p></button>
-          <button type="button" class="c hub-btn" data-open="6"><h3>07. Necesidades</h3><p class="s">Equipo y costos</p></button>
-          <button type="button" class="c hub-btn" data-open="7"><h3>08. Pruebas</h3><p class="s">Calibración en campo</p></button>
-          <button type="button" class="c hub-btn" data-open="8"><h3>09. Futuro</h3><p class="s">LoRa, solar y alertas</p></button>
-          <button type="button" class="c hub-btn" data-open="9"><h3>10. Equipo</h3><p class="s">YEAR Tech · UNAC</p></button>
-        </div>
-      </div>
-    </section>
+  <div id="viewport">
+    <div id="canvas">
+      <section class="node" data-scene="intro" style="left: 300px; top: 450px;">
+        <h2>1. Inicio</h2>
+        <p>Presentación en lienzo con paneo, zoom y saltos por nodos.</p>
+        <button data-go="arquitectura">Siguiente</button>
+      </section>
 
-    <!-- Vistas/diapositivas (slots vacíos listos para Persona 2 y 3) -->
-    <section data-view="inicio"><div data-slot="inicio"></div></section>
-    <section data-view="problema"><div data-slot="problema"></div></section>
-    <section data-view="solucion"><div data-slot="solucion"></div></section>
-    <section data-view="sistema"><div id="simulator-root" data-slot="sistema"></div></section>
-    <section data-view="como-funciona"><div id="esp32-root" data-slot="como-funciona"></div></section>
-    <section data-view="diferenciales"><div data-slot="diferenciales"></div></section>
-    <section data-view="necesidades"><div data-slot="necesidades"></div></section>
-    <section data-view="pruebas"><div data-slot="pruebas"></div></section>
-    <section data-view="futuro"><div data-slot="futuro"></div></section>
-    <section data-view="equipo"><div data-slot="equipo"></div></section>
-  </main>
+      <section class="node" data-scene="arquitectura" style="left: 820px; top: 320px;">
+        <h2>2. Arquitectura</h2>
+        <p>El canvas solo coordina la cámara; el DOM maneja la UI real.</p>
+        <button data-go="lab">Entrar a página interactiva</button>
+      </section>
 
-  <nav aria-label="Navegación">
-    <button type="button" id="home">Menú de nodos</button>
-    <button type="button" id="prev">Anterior</button>
-    <span id="num">Menú</span>
-    <button type="button" id="next">Siguiente</button>
-    <button type="button" id="full">Pantalla completa</button>
+      <section class="node" data-scene="lab" style="left: 1380px; top: 620px;">
+        <h2>3. Punto Interactivo</h2>
+        <p>Al llegar aquí se monta un módulo completo sobre la web.</p>
+        <button data-open-interactive="true">Abrir interactivo</button>
+      </section>
+    </div>
+  </div>
+
+  <nav id="hud">
+    <button class="secondary" data-go="intro">Nodo 1</button>
+    <button class="secondary" data-go="arquitectura">Nodo 2</button>
+    <button class="secondary" data-go="lab">Nodo 3</button>
   </nav>
 
-  <script defer src="animacion.js"></script>
-  <script defer src="simulador.js"></script>
-  <script defer src="navegacion.js"></script>
+  <main id="interactive-stage" aria-hidden="true">
+    <div class="stage-header">
+      <div>
+        <strong>Módulo Interactivo Embebido</strong>
+        <div style="font-size: 0.85rem; color: #94a3b8;">Estado aislado del lienzo</div>
+      </div>
+      <button class="secondary" id="exit-interactive">Volver al lienzo</button>
+    </div>
+    <div class="stage-body">
+      <div class="card">
+        <h3>Simulador rápido</h3>
+        <label>
+          Parámetro A:
+          <input id="range-a" type="range" min="1" max="100" value="40" />
+        </label>
+        <p id="sim-output">Resultado: 80</p>
+      </div>
+      <div class="card">
+        <h3>Notas del recorrido</h3>
+        <p>Aquí podrías poner filtros, gráficos, formularios o un <code>iframe</code> con carga diferida.</p>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // Mini "kernel" de escenas y cámara
+    class SceneKernel {
+      constructor({ viewport, canvas, scenes, onInteractiveChange }) {
+        this.viewport = viewport;
+        this.canvas = canvas;
+        this.scenes = scenes;
+        this.onInteractiveChange = onInteractiveChange;
+        this.current = null;
+        this.scale = 1;
+        this.pan = { x: 0, y: 0 };
+        this.interactiveOpen = false;
+      }
+
+      focusScene(id, scale = 1) {
+        const scene = this.scenes[id];
+        if (!scene) return;
+
+        if (this.current && this.scenes[this.current].onExit) {
+          this.scenes[this.current].onExit();
+        }
+
+        this.current = id;
+        this.scale = scale;
+
+        const vw = this.viewport.clientWidth;
+        const vh = this.viewport.clientHeight;
+        this.pan.x = vw / 2 - (scene.x + 160) * scale;
+        this.pan.y = vh / 2 - (scene.y + 90) * scale;
+
+        this.applyTransform();
+        this.highlightNode(id);
+
+        if (scene.onEnter) scene.onEnter();
+      }
+
+      setInteractive(open) {
+        this.interactiveOpen = open;
+        this.onInteractiveChange(open);
+      }
+
+      applyTransform() {
+        this.canvas.style.transform =
+          `translate(${this.pan.x}px, ${this.pan.y}px) scale(${this.scale})`;
+      }
+
+      highlightNode(id) {
+        document.querySelectorAll('.node').forEach(el => {
+          el.classList.toggle('active', el.dataset.scene === id);
+        });
+      }
+    }
+
+    const viewport = document.getElementById('viewport');
+    const canvas = document.getElementById('canvas');
+    const stage = document.getElementById('interactive-stage');
+    const rangeA = document.getElementById('range-a');
+    const simOutput = document.getElementById('sim-output');
+
+    const updateSim = () => {
+      simOutput.textContent = `Resultado: ${Number(rangeA.value) * 2}`;
+    };
+    rangeA.addEventListener('input', updateSim);
+
+    const kernel = new SceneKernel({
+      viewport,
+      canvas,
+      scenes: {
+        intro: { x: 300, y: 450 },
+        arquitectura: { x: 820, y: 320 },
+        lab: {
+          x: 1380,
+          y: 620,
+          // Al llegar a este nodo puedes abrir el modo interactivo automáticamente si quieres
+          onEnter: () => updateSim()
+        }
+      },
+      onInteractiveChange(open) {
+        stage.classList.toggle('open', open);
+        stage.setAttribute('aria-hidden', String(!open));
+      }
+    });
+
+    // Navegación por botones y nodos
+    document.addEventListener('click', (e) => {
+      const go = e.target.closest('[data-go]');
+      if (go) kernel.focusScene(go.dataset.go, go.dataset.go === 'lab' ? 1.15 : 1);
+
+      if (e.target.closest('[data-open-interactive]')) {
+        kernel.setInteractive(true);
+      }
+    });
+
+    document.getElementById('exit-interactive').addEventListener('click', () => {
+      kernel.setInteractive(false);
+    });
+
+    // Paneo manual sobre el lienzo
+    let dragStart = null;
+    viewport.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('.node, button')) return;
+      dragStart = { x: e.clientX - kernel.pan.x, y: e.clientY - kernel.pan.y };
+      viewport.classList.add('dragging');
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (!dragStart) return;
+      kernel.canvas.style.transition = 'none';
+      kernel.pan.x = e.clientX - dragStart.x;
+      kernel.pan.y = e.clientY - dragStart.y;
+      kernel.applyTransform();
+    });
+    window.addEventListener('pointerup', () => {
+      if (!dragStart) return;
+      dragStart = null;
+      kernel.canvas.style.transition = '';
+      viewport.classList.remove('dragging');
+    });
+
+    kernel.focusScene('intro', 1);
+  </script>
 </body>
 </html>
