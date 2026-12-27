@@ -43,7 +43,14 @@
       });
     }
 
-    focusScene(id, scale = 1) {
+    computeFocusScale(scene) {
+      const vw = this.viewport.clientWidth;
+      const vh = this.viewport.clientHeight;
+      const fitScale = Math.min((vw * 0.76) / scene.w, (vh * 0.72) / scene.h);
+      return Math.max(1.15, Math.min(2.2, fitScale));
+    }
+
+    focusScene(id, scale = null) {
       const scene = this.scenes[id];
       if (!scene) return;
 
@@ -53,12 +60,12 @@
       }
 
       this.current = id;
-      this.scale = scale;
+      this.scale = scale ?? this.computeFocusScale(scene);
 
       const vw = this.viewport.clientWidth;
       const vh = this.viewport.clientHeight;
-      this.pan.x = vw / 2 - (scene.x + scene.w / 2) * scale;
-      this.pan.y = vh / 2 - (scene.y + scene.h / 2) * scale;
+      this.pan.x = vw / 2 - (scene.x + scene.w / 2) * this.scale;
+      this.pan.y = vh / 2 - (scene.y + scene.h / 2) * this.scale;
 
       this.applyTransform();
       this.highlightNode(id);
@@ -79,8 +86,13 @@
     }
 
     highlightNode(id) {
+      const isCenter = id === CENTER_ID;
+      this.viewport.classList.toggle("has-focus", !isCenter);
+
       document.querySelectorAll(".node").forEach((el) => {
-        el.classList.toggle("active", el.dataset.scene === id);
+        const active = el.dataset.scene === id;
+        el.classList.toggle("active", active);
+        el.classList.toggle("expanded", active && !isCenter);
       });
       this.svg.querySelectorAll(".edge-line").forEach((line) => {
         line.classList.toggle("active", line.dataset.target === id);
@@ -129,18 +141,34 @@
 
     const go = e.target.closest("[data-go]");
     if (go) {
-      kernel.focusScene(go.dataset.go, go.dataset.go === "qullasuyu" ? 0.95 : 1.05);
+      const targetId = go.dataset.go;
+      kernel.focusScene(targetId, targetId === CENTER_ID ? 0.95 : null);
       return;
     }
 
     const node = e.target.closest(".node");
-    if (node && node.dataset.scene !== kernel.current) {
-      kernel.focusScene(node.dataset.scene, node.dataset.scene === "qullasuyu" ? 0.95 : 1.05);
+    if (node) {
+      const targetId = node.dataset.scene;
+      if (targetId === kernel.current && targetId !== CENTER_ID) {
+        kernel.focusScene(CENTER_ID, 0.95);
+      } else {
+        kernel.focusScene(targetId, targetId === CENTER_ID ? 0.95 : null);
+      }
     }
   });
 
   document.getElementById("exit-interactive").addEventListener("click", () => {
     kernel.setInteractive(false);
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      if (kernel.interactiveOpen) {
+        kernel.setInteractive(false);
+      } else {
+        kernel.focusScene(CENTER_ID, 0.95);
+      }
+    }
   });
 
   let dragStart = null;
