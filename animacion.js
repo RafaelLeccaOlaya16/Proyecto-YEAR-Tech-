@@ -104,6 +104,7 @@
         `<button type="button" data-paso="${i}">${p[0]}</button>`).join("") +
         '<button type="button" data-play></button></nav>';
       caja.addEventListener("click", e => {
+        e.stopPropagation();
         const b = e.target.closest("button");
         if (!b) return;
         if (b.dataset.paso) { reproducir(false); ir(Number(b.dataset.paso)); }
