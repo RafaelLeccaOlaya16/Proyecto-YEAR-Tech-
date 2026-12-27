@@ -5,8 +5,8 @@
     qullasuyu:       { x: 1220, y: 910,  w: 360, h: 180 },
     problema:        { x: 620,  y: 460,  w: 320, h: 170 },
     solucion:        { x: 1820, y: 460,  w: 320, h: 170 },
-    sistema:         { x: 1960, y: 915,  w: 320, h: 170 },
-    "como-funciona": { x: 1820, y: 1380, w: 320, h: 170 },
+    sistema:         { x: 1960, y: 915,  w: 360, h: 250 },
+    "como-funciona": { x: 1820, y: 1380, w: 360, h: 250 },
     futuro:          { x: 620,  y: 1380, w: 320, h: 170 },
     equipo:          { x: 480,  y: 915,  w: 320, h: 170 }
   };
@@ -122,6 +122,7 @@
   document.addEventListener("click", (e) => {
     const openBtn = e.target.closest("[data-open-interactive]");
     if (openBtn) {
+      e.stopPropagation();
       kernel.setInteractive(true);
       return;
     }
