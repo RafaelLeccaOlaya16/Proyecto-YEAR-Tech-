@@ -1,8 +1,8 @@
 (() => {
-  const CENTER_ID = "qullasuyu";
+  const CENTER_ID = "Rumu Allpa";
 
   const SCENES = {
-    qullasuyu:       { x: 1220, y: 910,  w: 360, h: 180 },
+    RumuAllpa:       { x: 1220, y: 910,  w: 360, h: 180 },
     problema:        { x: 620,  y: 460,  w: 320, h: 170 },
     solucion:        { x: 1820, y: 460,  w: 320, h: 170 },
     sistema:         { x: 1960, y: 915,  w: 360, h: 250 },
@@ -55,7 +55,7 @@ computeFocusScale(scene) {
       const scene = this.scenes[id];
       if (!scene) return;
 
-      const prevApp = window.QullasuyuApp;
+      const prevApp = window.Rumu_AllpaApp;
       if (this.current && prevApp?.onSceneExit) {
         prevApp.onSceneExit(this.current);
       }
@@ -115,17 +115,17 @@ computeFocusScale(scene) {
     onInteractiveChange(open) {
       stage.classList.toggle("open", open);
       stage.setAttribute("aria-hidden", String(!open));
-      if (open && window.QullasuyuApp?.mountSimulator) {
-        window.QullasuyuApp.mountSimulator(simRoot);
-      } else if (!open && window.QullasuyuApp?.unmountSimulator) {
-        window.QullasuyuApp.unmountSimulator(simRoot);
+      if (open && window.Rumu_AllpaApp?.mountSimulator) {
+        window.Rumu_AllpaApp.mountSimulator(simRoot);
+      } else if (!open && window.Rumu_AllpaApp?.unmountSimulator) {
+        window.Rumu_AllpaApp.unmountSimulator(simRoot);
       }
     }
   });
 
   kernel.drawEdges();
 
-  window.QullasuyuMap = {
+  window.Rumu_AllpaMap = {
     focusScene: (id, scale) => kernel.focusScene(id, scale),
     openSimulator: () => kernel.setInteractive(true),
     closeSimulator: () => kernel.setInteractive(false),
@@ -194,8 +194,8 @@ computeFocusScale(scene) {
     canvas.classList.remove("is-dragging");
   });
 
-  if (window.QullasuyuApp?.initNodes) {
-    window.QullasuyuApp.initNodes(document.querySelectorAll(".node"));
+  if (window.Rumu_AllpaApp?.initNodes) {
+    window.Rumu_AllpaApp.initNodes(document.querySelectorAll(".node"));
   }
 
   kernel.focusScene(CENTER_ID, 0.95);
