@@ -3,287 +3,88 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Canvas + Módulo Interactivo</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      overflow: hidden;
-      font-family: system-ui, sans-serif;
-      background: #0f1218;
-      color: #eef2f7;
-    }
-
-    /* Lienzo espacial */
-    #viewport {
-      position: relative;
-      width: 100vw;
-      height: 100vh;
-      overflow: hidden;
-      cursor: grab;
-    }
-    #viewport.dragging { cursor: grabbing; }
-
-    #canvas {
-      position: absolute;
-      width: 2400px;
-      height: 1600px;
-      transform-origin: 0 0;
-      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-      background-image: radial-gradient(rgba(255,255,255,0.12) 1px, transparent 1px);
-      background-size: 32px 32px;
-    }
-
-    .node {
-      position: absolute;
-      width: 320px;
-      padding: 24px;
-      border-radius: 14px;
-      background: #191f2b;
-      border: 1px solid #2d3748;
-      box-shadow: 0 14px 35px rgba(0,0,0,0.35);
-      cursor: pointer;
-    }
-    .node.active { border-color: #60a5fa; }
-    .node h2 { margin: 0 0 8px; font-size: 1.2rem; }
-    .node p { margin: 0 0 16px; color: #b8c4d4; font-size: 0.95rem; }
-
-    button {
-      padding: 9px 14px;
-      border-radius: 8px;
-      border: 1px solid #3b82f6;
-      background: #2563eb;
-      color: #fff;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    button.secondary {
-      background: transparent;
-      border-color: #475569;
-      color: #e2e8f0;
-    }
-
-    /* HUD de navegación */
-    #hud {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      display: flex;
-      gap: 8px;
-      padding: 10px;
-      border-radius: 12px;
-      background: rgba(15, 18, 24, 0.85);
-      border: 1px solid #2d3748;
-      z-index: 20;
-    }
-
-    /* Capa interactiva expandible */
-    #interactive-stage {
-      position: fixed;
-      inset: 0;
-      background: #111622;
-      z-index: 40;
-      display: none;
-      flex-direction: column;
-      padding: 28px;
-    }
-    #interactive-stage.open { display: flex; }
-
-    .stage-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid #273244;
-      padding-bottom: 16px;
-      margin-bottom: 24px;
-    }
-    .stage-body {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 20px;
-      max-width: 960px;
-    }
-    .card {
-      padding: 20px;
-      border-radius: 12px;
-      background: #182030;
-      border: 1px solid #2b384e;
-    }
-  </style>
+  <title>Qullasuyu — Mapa Mental</title>
+  <link rel="stylesheet" href="estilos.css" />
 </head>
 <body>
   <div id="viewport">
     <div id="canvas">
-      <section class="node" data-scene="intro" style="left: 300px; top: 450px;">
-        <h2>1. Inicio</h2>
-        <p>Presentación en lienzo con paneo, zoom y saltos por nodos.</p>
-        <button data-go="arquitectura">Siguiente</button>
+      <!-- Líneas desde Qullasuyu hacia cada nodo (las dibuja mapa.js) -->
+      <svg id="connections" width="2800" height="2000" aria-hidden="true"></svg>
+
+      <!-- Nodo central -->
+      <section class="node node--center" data-scene="qullasuyu" data-w="360" data-h="180" style="left: 1220px; top: 910px;">
+        <div class="node-header"></div>
+        <div class="node-body"></div>
+        <div class="node-actions"></div>
       </section>
 
-      <section class="node" data-scene="arquitectura" style="left: 820px; top: 320px;">
-        <h2>2. Arquitectura</h2>
-        <p>El canvas solo coordina la cámara; el DOM maneja la UI real.</p>
-        <button data-go="lab">Entrar a página interactiva</button>
+      <!-- Nodos alrededor (vacíos para Persona 3) -->
+      <section class="node" data-scene="problema" data-w="320" data-h="170" style="left: 620px; top: 460px;">
+        <div class="node-header"></div>
+        <div class="node-body"></div>
+        <div class="node-actions"></div>
       </section>
 
-      <section class="node" data-scene="lab" style="left: 1380px; top: 620px;">
-        <h2>3. Punto Interactivo</h2>
-        <p>Al llegar aquí se monta un módulo completo sobre la web.</p>
-        <button data-open-interactive="true">Abrir interactivo</button>
+      <section class="node" data-scene="solucion" data-w="320" data-h="170" style="left: 1820px; top: 460px;">
+        <div class="node-header"></div>
+        <div class="node-body"></div>
+        <div class="node-actions"></div>
+      </section>
+
+      <section class="node" data-scene="sistema" data-w="320" data-h="170" style="left: 1960px; top: 915px;">
+        <div class="node-header"></div>
+        <div class="node-body"></div>
+        <div class="node-actions">
+          <button type="button" data-open-interactive="true">Abrir simulador</button>
+        </div>
+      </section>
+
+      <section class="node" data-scene="como-funciona" data-w="320" data-h="170" style="left: 1820px; top: 1380px;">
+        <div class="node-header"></div>
+        <div class="node-body"></div>
+        <div class="node-actions"></div>
+      </section>
+
+      <section class="node" data-scene="futuro" data-w="320" data-h="170" style="left: 620px; top: 1380px;">
+        <div class="node-header"></div>
+        <div class="node-body"></div>
+        <div class="node-actions"></div>
+      </section>
+
+      <section class="node" data-scene="equipo" data-w="320" data-h="170" style="left: 480px; top: 915px;">
+        <div class="node-header"></div>
+        <div class="node-body"></div>
+        <div class="node-actions"></div>
       </section>
     </div>
   </div>
 
-  <nav id="hud">
-    <button class="secondary" data-go="intro">Nodo 1</button>
-    <button class="secondary" data-go="arquitectura">Nodo 2</button>
-    <button class="secondary" data-go="lab">Nodo 3</button>
+  <!-- HUD generado o sincronizado con los 7 nodos -->
+  <nav id="hud" aria-label="Navegación del mapa">
+    <button type="button" class="secondary" data-go="qullasuyu">Qullasuyu</button>
+    <button type="button" class="secondary" data-go="problema">Problema</button>
+    <button type="button" class="secondary" data-go="solucion">Solución</button>
+    <button type="button" class="secondary" data-go="sistema">Sistema</button>
+    <button type="button" class="secondary" data-go="como-funciona">Cómo funciona</button>
+    <button type="button" class="secondary" data-go="futuro">Futuro</button>
+    <button type="button" class="secondary" data-go="equipo">Equipo</button>
   </nav>
 
+  <!-- Contenedor para Persona 2 (simulador.js) -->
   <main id="interactive-stage" aria-hidden="true">
-    <div class="stage-header">
+    <header class="stage-header">
       <div>
-        <strong>Módulo Interactivo Embebido</strong>
-        <div style="font-size: 0.85rem; color: #94a3b8;">Estado aislado del lienzo</div>
+        <strong>Simulador Qullasuyu</strong>
+        <div class="stage-subtitle">Yuca en la Amazonía · Datos de referencia</div>
       </div>
-      <button class="secondary" id="exit-interactive">Volver al lienzo</button>
-    </div>
-    <div class="stage-body">
-      <div class="card">
-        <h3>Simulador rápido</h3>
-        <label>
-          Parámetro A:
-          <input id="range-a" type="range" min="1" max="100" value="40" />
-        </label>
-        <p id="sim-output">Resultado: 80</p>
-      </div>
-      <div class="card">
-        <h3>Notas del recorrido</h3>
-        <p>Aquí podrías poner filtros, gráficos, formularios o un <code>iframe</code> con carga diferida.</p>
-      </div>
-    </div>
+      <button type="button" class="secondary" id="exit-interactive">Volver al mapa</button>
+    </header>
+    <div id="simulator-root" class="stage-body"></div>
   </main>
 
-  <script>
-    // Mini "kernel" de escenas y cámara
-    class SceneKernel {
-      constructor({ viewport, canvas, scenes, onInteractiveChange }) {
-        this.viewport = viewport;
-        this.canvas = canvas;
-        this.scenes = scenes;
-        this.onInteractiveChange = onInteractiveChange;
-        this.current = null;
-        this.scale = 1;
-        this.pan = { x: 0, y: 0 };
-        this.interactiveOpen = false;
-      }
-
-      focusScene(id, scale = 1) {
-        const scene = this.scenes[id];
-        if (!scene) return;
-
-        if (this.current && this.scenes[this.current].onExit) {
-          this.scenes[this.current].onExit();
-        }
-
-        this.current = id;
-        this.scale = scale;
-
-        const vw = this.viewport.clientWidth;
-        const vh = this.viewport.clientHeight;
-        this.pan.x = vw / 2 - (scene.x + 160) * scale;
-        this.pan.y = vh / 2 - (scene.y + 90) * scale;
-
-        this.applyTransform();
-        this.highlightNode(id);
-
-        if (scene.onEnter) scene.onEnter();
-      }
-
-      setInteractive(open) {
-        this.interactiveOpen = open;
-        this.onInteractiveChange(open);
-      }
-
-      applyTransform() {
-        this.canvas.style.transform =
-          `translate(${this.pan.x}px, ${this.pan.y}px) scale(${this.scale})`;
-      }
-
-      highlightNode(id) {
-        document.querySelectorAll('.node').forEach(el => {
-          el.classList.toggle('active', el.dataset.scene === id);
-        });
-      }
-    }
-
-    const viewport = document.getElementById('viewport');
-    const canvas = document.getElementById('canvas');
-    const stage = document.getElementById('interactive-stage');
-    const rangeA = document.getElementById('range-a');
-    const simOutput = document.getElementById('sim-output');
-
-    const updateSim = () => {
-      simOutput.textContent = `Resultado: ${Number(rangeA.value) * 2}`;
-    };
-    rangeA.addEventListener('input', updateSim);
-
-    const kernel = new SceneKernel({
-      viewport,
-      canvas,
-      scenes: {
-        intro: { x: 300, y: 450 },
-        arquitectura: { x: 820, y: 320 },
-        lab: {
-          x: 1380,
-          y: 620,
-          // Al llegar a este nodo puedes abrir el modo interactivo automáticamente si quieres
-          onEnter: () => updateSim()
-        }
-      },
-      onInteractiveChange(open) {
-        stage.classList.toggle('open', open);
-        stage.setAttribute('aria-hidden', String(!open));
-      }
-    });
-
-    // Navegación por botones y nodos
-    document.addEventListener('click', (e) => {
-      const go = e.target.closest('[data-go]');
-      if (go) kernel.focusScene(go.dataset.go, go.dataset.go === 'lab' ? 1.15 : 1);
-
-      if (e.target.closest('[data-open-interactive]')) {
-        kernel.setInteractive(true);
-      }
-    });
-
-    document.getElementById('exit-interactive').addEventListener('click', () => {
-      kernel.setInteractive(false);
-    });
-
-    // Paneo manual sobre el lienzo
-    let dragStart = null;
-    viewport.addEventListener('pointerdown', (e) => {
-      if (e.target.closest('.node, button')) return;
-      dragStart = { x: e.clientX - kernel.pan.x, y: e.clientY - kernel.pan.y };
-      viewport.classList.add('dragging');
-    });
-    window.addEventListener('pointermove', (e) => {
-      if (!dragStart) return;
-      kernel.canvas.style.transition = 'none';
-      kernel.pan.x = e.clientX - dragStart.x;
-      kernel.pan.y = e.clientY - dragStart.y;
-      kernel.applyTransform();
-    });
-    window.addEventListener('pointerup', () => {
-      if (!dragStart) return;
-      dragStart = null;
-      kernel.canvas.style.transition = '';
-      viewport.classList.remove('dragging');
-    });
-
-    kernel.focusScene('intro', 1);
-  </script>
+  <script defer src="animacion.js"></script>
+  <script defer src="simulador.js"></script>
+  <script defer src="mapa.js"></script>
 </body>
 </html>
