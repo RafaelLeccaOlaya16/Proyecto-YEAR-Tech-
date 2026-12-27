@@ -91,7 +91,7 @@
     caja.querySelector("[data-play]").textContent = si ? "Pausa" : "Seguir";
   }
 
-  window.RUMU_ALLPA_App = Object.assign(window.RUMU_ALLPA_App || {}, {
+  window.Rumu_AllpaApp = Object.assign(window.Rumu_AllpaApp || {}, {
     initNodes(nodes) {
       const nodo = Array.from(nodes).find(n => n.dataset.scene === "como-funciona");
       if (!nodo) return;
