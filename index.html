@@ -8,29 +8,7 @@
   <style>
     .node { transition: border-color .2s ease, transform .2s ease; }
     .node.active { border-color: #c68b59; }
-    .node-actions {
-      position: absolute;
-      right: 14px;
-      bottom: 8px;
-      display: flex;
-      gap: 6px;
-      z-index: 3;
-    }
-    .node[data-scene="sistema"] .node-actions {
-      right: 14px;
-      bottom: 8px;
-    }
-    .node-actions .btn-step {
-      padding: 4px 10px;
-      border-radius: 6px;
-      border: 1px solid #875532;
-      background: #1a3826;
-      color: #f2e3cf;
-      font-size: 11px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .node-actions .btn-step:hover { background: #264d35; }
+    .node-actions { display: none; }
   </style>
 </head>
 <body>
@@ -39,33 +17,31 @@
       <svg id="connections" width="3900" height="1400" aria-hidden="true"></svg>
 
       <section class="node" data-scene="Rumu Allpa" data-w="400" data-h="225">
-        <div class="node-actions"><button type="button" class="btn-step" data-go="problema">Siguiente →</button></div>
+        <div class="node-actions"></div>
       </section>
 
       <section class="node" data-scene="problema" data-w="400" data-h="225">
-        <div class="node-actions"><button type="button" class="btn-step" data-go="solucion">Siguiente →</button></div>
+        <div class="node-actions"></div>
       </section>
 
       <section class="node" data-scene="solucion" data-w="400" data-h="225">
-        <div class="node-actions"><button type="button" class="btn-step" data-go="como-funciona">Siguiente →</button></div>
+        <div class="node-actions"></div>
       </section>
 
       <section class="node" data-scene="como-funciona" data-w="400" data-h="225">
-        <div class="node-actions"><button type="button" class="btn-step" data-go="sistema">Ir a Sistema →</button></div>
+        <div class="node-actions"></div>
       </section>
 
       <section class="node" data-scene="sistema" data-w="400" data-h="225">
-        <div class="node-actions">
-          <button type="button" class="btn-step" data-go="futuro">Siguiente →</button>
-        </div>
+        <div class="node-actions"></div>
       </section>
 
       <section class="node" data-scene="futuro" data-w="400" data-h="225">
-        <div class="node-actions"><button type="button" class="btn-step" data-go="equipo">Siguiente →</button></div>
+        <div class="node-actions"></div>
       </section>
 
       <section class="node" data-scene="equipo" data-w="400" data-h="225">
-        <div class="node-actions"><button type="button" class="btn-step" data-go="Rumu Allpa">Inicio</button></div>
+        <div class="node-actions"></div>
       </section>
     </div>
   </div>
@@ -95,4 +71,5 @@
   <script defer src="simulador.js"></script>
   <script defer src="mapa.js"></script>
 </body>
+</html>
 </html>
