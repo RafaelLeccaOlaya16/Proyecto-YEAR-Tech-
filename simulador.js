@@ -419,7 +419,7 @@
 
   let activeInstance = null;
 
-  window.QullasuyuApp = Object.assign(window.QullasuyuApp || {}, {
+  window.Rumu_AllpaApp = Object.assign(window.Rumu_AllpaApp || {}, {
     REGIONES_YUCA,
     mountSimulator(rootEl) {
       activeInstance?.destroy();
