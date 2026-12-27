@@ -199,4 +199,4 @@ computeFocusScale(scene) {
   }
 
   kernel.focusScene(CENTER_ID, 0.95);
-})();
+})(); 
