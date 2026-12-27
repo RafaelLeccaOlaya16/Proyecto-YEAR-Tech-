@@ -3,119 +3,81 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rumu Allpa — Mapa Mental</title>
+  <title>Rumu Allpa — Recorrido</title>
   <link rel="stylesheet" href="estilos.css" />
   <style>
-    /* Contenido de las burbujas */
-    .node[data-scene="problema"], .node[data-scene="solucion"],
-    .node[data-scene="futuro"], .node[data-scene="equipo"] { transform: translateY(calc(85px - 50%)); }
-    .node--center { transform: translateY(calc(90px - 50%)); text-align: center; }
-    .node--center h3 { font-size: 2.1rem; margin: 0; color: #9be53c; }
-    .lema { margin: 4px 0 10px; font-size: 1.05rem; color: #f2c879; }
-    .node[data-scene="problema"] { border-top: 5px solid #d9663f; }
-    .node[data-scene="solucion"] { border-top: 5px solid #9be53c; }
-    .node[data-scene="futuro"]   { border-top: 5px solid #f2b23e; }
-    .node[data-scene="equipo"]   { border-top: 5px solid #b57948; }
-    .icono { font-size: 2.2rem; text-align: center; margin: 4px 0; }
-    .texto { margin: 6px 0; font-size: .9rem; line-height: 1.45; color: #d8ead9; }
-    .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 10px; }
-    .chips span { padding: 4px 9px; border-radius: 99px; font-size: .76rem; font-weight: 700; background: #0f2418; border: 1px solid #875532; color: #f2e3cf; }
-    .lista { margin: 6px 0 0; padding: 0; list-style: none; font-size: .86rem; line-height: 1.5; }
-    .lista li { padding: 5px 0; border-bottom: 1px solid #6b4226; }
+    .node { transition: border-color .2s ease, transform .2s ease; }
+    .node.active { border-color: #c68b59; }
+    .node-actions {
+      position: absolute;
+      right: 14px;
+      bottom: 8px;
+      display: flex;
+      gap: 6px;
+      z-index: 3;
+    }
+    .node[data-scene="sistema"] .node-actions {
+      right: 14px;
+      bottom: 8px;
+    }
+    .node-actions .btn-step {
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid #875532;
+      background: #1a3826;
+      color: #f2e3cf;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .node-actions .btn-step:hover { background: #264d35; }
   </style>
 </head>
 <body>
   <div id="viewport">
     <div id="canvas">
-      <svg id="connections" width="2800" height="2000" aria-hidden="true"></svg>
+      <svg id="connections" width="3900" height="1400" aria-hidden="true"></svg>
 
-      <section class="node node--center" data-scene="Rumu Allpa" data-w="360" data-h="180" style="left: 1220px; top: 910px;">
-        <div class="node-header"><h3>Rumu Allpa</h3></div>
-        <div class="node-body">
-          <p class="lema">La tierra del futuro</p>
-          <div class="icono">🌿 🟤 💧</div>
-          <p class="texto">Monitoreo de yuca para la Amazonía</p>
-        </div>
-        <div class="node-actions"></div>
+      <section class="node" data-scene="Rumu Allpa" data-w="400" data-h="225">
+        <div class="node-actions"><button type="button" class="btn-step" data-go="problema">Siguiente →</button></div>
       </section>
 
-      <section class="node" data-scene="problema" data-w="320" data-h="170" style="left: 620px; top: 460px;">
-        <div class="node-header"><h3>El problema</h3></div>
-        <div class="node-body">
-          <div class="icono">🥀</div>
-          <p class="texto">Productores amazónicos <b>pierden cultivos de yuca</b> y no tienen una forma accesible de mejorar su manejo.</p>
-          <div class="chips"><span>Pérdidas</span><span>Sin datos</span><span>Poco acceso</span></div>
-        </div>
-        <div class="node-actions"></div>
+      <section class="node" data-scene="problema" data-w="400" data-h="225">
+        <div class="node-actions"><button type="button" class="btn-step" data-go="solucion">Siguiente →</button></div>
       </section>
 
-      <section class="node" data-scene="solucion" data-w="320" data-h="170" style="left: 1820px; top: 460px;">
-        <div class="node-header"><h3>La solución</h3></div>
-        <div class="node-body">
-          <p class="texto">Un sistema que vigila <b>5 variables</b> del suelo y del ambiente, a <b>costo reducido</b>.</p>
-          <div class="chips">
-            <span>🌡️ Temp. del aire</span><span>☁️ Humedad del aire</span><span>🌡️ Temp. del suelo</span>
-            <span>💧 Humedad del suelo</span><span>🧪 pH del suelo</span>
-          </div>
-        </div>
-        <div class="node-actions"></div>
+      <section class="node" data-scene="solucion" data-w="400" data-h="225">
+        <div class="node-actions"><button type="button" class="btn-step" data-go="como-funciona">Siguiente →</button></div>
       </section>
 
-      <section class="node" data-scene="sistema" data-w="360" data-h="250" style="left: 1960px; top: 915px;">
-        <div class="node-header"><h3>Sistema</h3></div>
-        <div class="node-body">
-        <img src="./rumu%20alpa%20.jpeg" alt="Vista previa del simulador Rumu Allpa S1–SA11" class="node-img" />
-        </div>
-        <div class="node-actions"><button type="button" data-open-interactive="true">Abrir simulador</button></div>
+      <section class="node" data-scene="como-funciona" data-w="400" data-h="225">
+        <div class="node-actions"><button type="button" class="btn-step" data-go="sistema">Ir a Sistema →</button></div>
       </section>
 
-      <section class="node" data-scene="como-funciona" data-w="360" data-h="250" style="left: 1820px; top: 1380px;">
-        <div class="node-header"><h3>Cómo funciona</h3></div>
-        <div class="node-body">
-          <div class="node-img" style="background:none; text-align:center">
-            <div style="font-size:42px">☀️ 🌱 📡 🏠</div>
-            <p style="margin:8px 0 12px">Mira cómo el campo avisa a la casa.</p>
-            <button type="button">Ver animación</button>
-          </div>
+      <section class="node" data-scene="sistema" data-w="400" data-h="225">
+        <div class="node-actions">
+          <button type="button" class="btn-step" data-go="futuro">Siguiente →</button>
         </div>
-        <div class="node-actions"></div>
       </section>
 
-      <section class="node" data-scene="futuro" data-w="320" data-h="170" style="left: 620px; top: 1380px;">
-        <div class="node-header"><h3>A futuro</h3></div>
-        <div class="node-body">
-          <ul class="lista">
-            <li>🌱 Probar el prototipo en una chacra real</li>
-            <li>📡 Cubrir más áreas con radio LoRa</li>
-            <li>🔔 Alertas con sonido y luces</li>
-          </ul>
-        </div>
-        <div class="node-actions"></div>
+      <section class="node" data-scene="futuro" data-w="400" data-h="225">
+        <div class="node-actions"><button type="button" class="btn-step" data-go="equipo">Siguiente →</button></div>
       </section>
 
-      <section class="node" data-scene="equipo" data-w="320" data-h="170" style="left: 480px; top: 915px;">
-        <div class="node-header"><h3>Equipo YEAR Tech</h3></div>
-        <div class="node-body">
-          <ul class="lista">
-            <li><b>Rafael Lecca</b>, Ing. de Sistemas</li>
-            <li><b>Mattias</b>, Ing. Química</li>
-            <li><b>Andrés López</b>, Ing. de Sistemas</li>
-            <li><b>Elizabeth Larrea</b>, Ing. de Sistemas</li>
-          </ul>
-        </div>
-        <div class="node-actions"></div>
+      <section class="node" data-scene="equipo" data-w="400" data-h="225">
+        <div class="node-actions"><button type="button" class="btn-step" data-go="Rumu Allpa">Inicio</button></div>
       </section>
     </div>
   </div>
 
-  <nav id="hud" aria-label="Navegación del mapa">
-    <button type="button" class="secondary" data-go="Rumu Allpa">Rumu Allpa</button>
-    <button type="button" class="secondary" data-go="problema">Problema</button>
-    <button type="button" class="secondary" data-go="solucion">Solución</button>
-    <button type="button" class="secondary" data-go="sistema">Sistema</button>
-    <button type="button" class="secondary" data-go="como-funciona">Cómo funciona</button>
-    <button type="button" class="secondary" data-go="futuro">Futuro</button>
-    <button type="button" class="secondary" data-go="equipo">Equipo</button>
+  <nav id="hud" aria-label="Navegación del recorrido">
+    <button type="button" class="secondary" data-go="Rumu Allpa">1. Rumu Allpa</button>
+    <button type="button" class="secondary" data-go="problema">2. Problema</button>
+    <button type="button" class="secondary" data-go="solucion">3. Solución</button>
+    <button type="button" class="secondary" data-go="como-funciona">4. Cómo funciona</button>
+    <button type="button" class="secondary" data-go="sistema">5. Sistema</button>
+    <button type="button" class="secondary" data-go="futuro">6. Futuro</button>
+    <button type="button" class="secondary" data-go="equipo">7. Equipo</button>
   </nav>
 
   <main id="interactive-stage" aria-hidden="true">
