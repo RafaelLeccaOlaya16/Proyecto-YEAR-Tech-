@@ -105,7 +105,7 @@
       if (open && window.QullasuyuApp?.mountSimulator) {
         window.QullasuyuApp.mountSimulator(simRoot);
       } else if (!open && window.QullasuyuApp?.unmountSimulator) {
-        window.QullasuyuApp.unmountSimulator();
+        window.QullasuyuApp.unmountSimulator(simRoot);
       }
     }
   });
