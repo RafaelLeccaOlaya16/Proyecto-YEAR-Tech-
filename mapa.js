@@ -47,13 +47,13 @@
 // Mapa y navegación (recorrido escalonado)
 (() => {
   const START = "Rumu Allpa";
-  const ORDER = ["Rumu Allpa", "problema", "solucion", "como-funciona", "sistema", "futuro", "equipo"];
+  const ORDER = ["Rumu Allpa", "problema", "solucion", "sistema", "como-funciona", "futuro", "equipo"];
   const POS = {
     "Rumu Allpa": [260, 520],
     problema: [780, 340],
     solucion: [1300, 620],
-    "como-funciona": [1820, 400],
-    sistema: [2340, 680],
+    sistema: [1820, 400],
+    "como-funciona": [2340, 680],
     futuro: [2860, 460],
     equipo: [3380, 720]
   };
