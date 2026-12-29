@@ -32,7 +32,7 @@ Sensores  →  ESP32  →  Pantalla con alertas  →  Agricultor
 ## Estado del proyecto
 
 - [x] Definición de la propuesta
-- [ ] Página web informativa
+- [x] Página web informativa
 - [ ] Armado del prototipo con sensores
 - [ ] Programación del ESP32
 - [ ] Pruebas en campo
@@ -43,11 +43,8 @@ Universidad Nacional del Callao (UNAC)
 
 | Integrante | Carrera |
 |---|---|
-| Rafael Angel Lecca Olaya (líder) | Ingeniería de Sistemas |
+| Rafael Angel Lecca Olaya | Ingeniería de Sistemas |
 | Andrés Gustavo López Quevedo | Ingeniería de Sistemas |
 | Elizabeth Xiomara Larrea Tisnado | Ingeniería de Sistemas |
 | Yamile Merma Saavedra | Ingeniería Química |
 
-## Contacto
-
-[GitHub de Rafael](https://github.com/RafaelLeccaOlaya16)
